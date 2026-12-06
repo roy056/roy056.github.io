@@ -15,41 +15,74 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import "./cv-updates.css";
 
 const publications = [
   {
+    category: "Manuscript under review",
     year: "2026",
     venue: "Scientific Reports · Nature Portfolio",
-    title: "Rapid Parameter-Efficient Calibration for Cross-Session Intracortical Speech Decoding Across Two Public Datasets",
+    title: "Rapid Parameter-Efficient Calibration for Cross-Session Intracortical Speech Decoding Across Multiple Datasets",
     status: "Under Review",
-    linkLabel: null,
-    link: null,
+    linkLabel: "Preprint",
+    link: "https://www.researchsquare.com/article/rs-11038178/v1",
   },
   {
+    category: "Published peer-reviewed papers",
     year: "2026",
-    venue: "QPAIN",
-    title: "Fast Label-Free Cross-Session Calibration for Intra-Cortical Speech Decoding",
+    venue: "IEEE QPAIN",
+    title: "Fast Label-Free Cross-Session Calibration for Intracortical Speech Decoding",
     status: "Published",
     linkLabel: "DOI",
     link: "https://doi.org/10.1109/QPAIN69676.2026.11546072",
   },
   {
+    category: "Accepted papers",
     year: "2026",
-    venue: "ECCT · Taylor & Francis",
-    title: "Baseline-Aware Practical Framework for EEG Workload Classification with Reduced Electrodes Across Multiple Datasets",
-    status: "Accepted · Presented",
-    linkLabel: "Scholar",
-    link: "https://scholar.google.com/citations?user=6y0LEcUAAAAJ&hl=en",
+    venue: "IEEE ICCIT",
+    title: "Auditing Stimulus-Structure Shortcuts in Cross-Subject EEG Semantic Retrieval",
+    status: "Accepted for oral presentation",
+    linkLabel: null,
+    link: null,
   },
   {
+    category: "Accepted papers",
+    year: "2026",
+    venue: "IEEE ICCIT",
+    title: "Beyond Accuracy: A Leakage-Safe and Anatomy-Aware Evaluation of Gastrointestinal Endoscopy Classification",
+    status: "Accepted for oral presentation",
+    linkLabel: null,
+    link: null,
+  },
+  {
+    category: "Accepted papers",
+    year: "2026",
+    venue: "IEEE ICCIT",
+    title: "Semantic-Aware Quantized RIS-Assisted ISAC Under Imperfect CSI",
+    status: "Accepted for oral presentation",
+    linkLabel: null,
+    link: null,
+  },
+  {
+    category: "Accepted papers",
+    year: "2026",
+    venue: "ECCT",
+    title: "Baseline-Aware Practical Framework for EEG Workload Classification with Reduced Electrodes Across Multiple Datasets",
+    status: "Accepted and presented · Publication pending",
+    linkLabel: null,
+    link: null,
+  },
+  {
+    category: "Published peer-reviewed papers",
     year: "2025",
     venue: "IEEE ICCIT",
-    title: "Hardware-Aware RIS-Assisted ISAC with Quantized Feedback: A Robust DRL Framework",
+    title: "Hardware-Aware RIS-Assisted ISAC with Quantized Feedback: A Robust Deep Reinforcement Learning Framework",
     status: "Published",
     linkLabel: "DOI",
     link: "https://doi.org/10.1109/ICCIT68739.2025.11491470",
   },
   {
+    category: "Published peer-reviewed papers",
     year: "2025",
     venue: "IEEE EICT",
     title: "Learning-Augmented RIS-Aided Hybrid Beamforming for Secure and Low-Latency Transmission",
@@ -59,20 +92,24 @@ const publications = [
   },
 ];
 
+const publicationCategories = ["Manuscript under review", "Published peer-reviewed papers", "Accepted papers"];
+const cvUrl = "/Dibakar_Roy_CV.pdf?v=20261207";
+
 const research = [
   {
-    label: "Undergraduate thesis · Intracortical BCI",
+    label: "Undergraduate thesis · May 2025–July 2026",
     title: "Rapid parameter-efficient calibration for cross-session speech decoding",
     description:
       "A cross-session intracortical speech decoding framework evaluated on the public T12 and T15 datasets. Its input-space calibration strategy updates only 65,792 parameters—less than 0.05% of the complete decoder—while keeping the BiGRU encoder and CTC classifier frozen.",
     details: [
+      "Research advisors: Fariya Tabassum and Rana Mozumder",
       "Strict chronological training, validation, and held-out future-session evaluation",
       "T12 macro phoneme error rate reduced by 11.37% and 15.51% with 40 and 80 calibration trials",
       "Up to 10.05% relative improvement on independent T15 evaluation",
     ],
   },
   {
-    label: "EEG · Workload classification",
+    label: "EEG · January–May 2026",
     title: "Baseline-aware EEG classification",
     description:
       "A subject-independent EEG workload classification study using leakage-safe evaluation, reduced electrode configurations, and nested leave-one-subject-out validation.",
@@ -80,6 +117,16 @@ const research = [
       "EEGMAT and STEW datasets with nested leave-one-subject-out validation",
       "Reduced and shared montages with handcrafted and Riemannian features",
       "Balanced accuracy of 0.8199 on EEGMAT and 0.8519 on STEW",
+    ],
+  },
+  {
+    label: "Wireless systems · February–December 2025",
+    title: "Machine learning for RIS-assisted wireless systems",
+    description:
+      "Contributed primarily to the machine learning and deep learning components of two published IEEE studies on RIS-assisted ISAC and secure hybrid beamforming.",
+    details: [
+      "DRL-based joint beam and RIS optimization",
+      "DNN-assisted precoding, model training, simulation, and performance analysis",
     ],
   },
 ];
@@ -120,8 +167,10 @@ const projects = [
 const skills = [
   ["Programming", "Python, MATLAB, C++, JavaScript"],
   ["Neural signals", "MNE-Python, EEG preprocessing, spectral analysis"],
-  ["Research tools", "LaTeX, Jupyter, Git, reproducible workflows"],
+  ["Research tools", "Git, GitHub, LaTeX, Overleaf, Jupyter, VS Code"],
+  ["Engineering and design", "Proteus, EasyEDA, AutoCAD, AutoCAD Electrical"],
   ["Development", "Next.js, MERN stack, HTML, CSS"],
+  ["Documentation", "LaTeX, Microsoft Office"],
 ];
 
 function ThemeToggle() {
@@ -172,7 +221,7 @@ export default function Home() {
             <a href="#research" onClick={() => setMenuOpen(false)}>Research</a>
             <a href="#publications" onClick={() => setMenuOpen(false)}>Publications</a>
             <a href="#projects" onClick={() => setMenuOpen(false)}>Projects</a>
-            <a href="/Dibakar_Roy_CV.pdf" target="_blank" rel="noreferrer">CV</a>
+            <a href={cvUrl} target="_blank" rel="noreferrer">CV</a>
           </nav>
           <div className="header-actions">
             <ThemeToggle />
@@ -218,7 +267,7 @@ export default function Home() {
 
                 <div className="profile-links">
                   <a href="https://scholar.google.com/citations?user=6y0LEcUAAAAJ&hl=en" target="_blank" rel="noreferrer"><BookOpen size={16} /> Google Scholar</a>
-                  <a href="/Dibakar_Roy_CV.pdf" download><Download size={16} /> Download CV</a>
+                  <a href={cvUrl} download="Dibakar_Roy_CV.pdf"><Download size={16} /> Download CV</a>
                   <a href="mailto:dibakarroy4056@gmail.com"><Mail size={16} /> Email</a>
                 </div>
               </article>
@@ -244,7 +293,7 @@ export default function Home() {
         </section>
 
         <section className="page-section" id="research">
-          <SectionHeading number="01" title="Research" description="Selected undergraduate research in neural engineering and EEG-based machine learning." />
+          <SectionHeading number="01" title="Research" description="Selected undergraduate research in neural engineering, EEG-based machine learning, and wireless systems." />
           <div className="research-list">
             {research.map((item) => (
               <article className="research-item" key={item.title}>
@@ -258,9 +307,12 @@ export default function Home() {
         </section>
 
         <section className="page-section" id="publications">
-          <SectionHeading number="02" title="Publications" description="Peer-reviewed and accepted work listed in reverse chronological order." />
+          <SectionHeading number="02" title="Publications and manuscripts" description="Manuscripts under review, published peer-reviewed papers, and accepted conference work." />
+          {publicationCategories.map((category) => (
+          <div className="publication-group" key={category}>
+          <h3 className="publication-group-title">{category}</h3>
           <ol className="publication-list">
-            {publications.map((publication) => (
+            {publications.filter((publication) => publication.category === category).map((publication) => (
               <li key={publication.title}>
                 <div className="publication-main">
                   <p>{publication.venue} · {publication.year}</p>
@@ -275,6 +327,8 @@ export default function Home() {
               </li>
             ))}
           </ol>
+          </div>
+          ))}
         </section>
 
         <section className="page-section" id="projects">
@@ -301,9 +355,11 @@ export default function Home() {
           <div className="background-grid">
             <article>
               <GraduationCap size={21} />
-              <p className="item-label">Education · 2022–2026</p>
+              <p className="item-label">Education · March 2022–July 2026</p>
               <h3>Rajshahi University of Engineering &amp; Technology</h3>
               <p>BSc in Electrical &amp; Computer Engineering · CGPA 3.39 / 4.00</p>
+              <p>Last 60 credits: 3.99 / 4.00</p>
+              <p>IELTS Academic: 7.5 (C1) · L: 8.0, R: 8.5, W: 6.5, S: 6.5</p>
             </article>
             <article>
               <p className="item-label">Technical background</p>

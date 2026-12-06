@@ -1,0 +1,7 @@
+.publication-group + .publication-group { margin-top: 30px; }
+.publication-group-title { margin: 0 0 14px 70px; font: 600 19px/1.4 var(--font-display), Georgia, serif; }
+.background-grid article > p:not(.item-label) + p { margin-top: 8px; }
+
+@media (max-width: 640px) {
+  .publication-group-title { margin-left: 0; }
+}
